@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+Nenhuma comparação encontrada.
+`;
+
+}
+
+},700);
+
+}
+
+function salvarPesquisa(){
+
+const pergunta = document.getElementById('pesquisa').value;
+const biblia = document.getElementById('resultadoBiblia').innerText;
+
+if(pergunta.trim() === ''){
+alert('Pesquise algo primeiro.');
+return;
+}
+
+const dados = JSON.parse(localStorage.getItem('pesquisas_jw') || '[]');
+
+const item = {
+pergunta,
+resultado:biblia,
+data:new Date().toLocaleString()
+};
+
+dados.unshift(item);
+
+localStorage.setItem('pesquisas_jw', JSON.stringify(dados));
+
+carregarSalvos();
+
+alert('Pesquisa salva com sucesso.');
+}
+
+function carregarSalvos(){
+
+const lista = document.getElementById('listaSalvos');
+
+const dados = JSON.parse(localStorage.getItem('pesquisas_jw') || '[]');
+
+lista.innerHTML = '';
+
+if(dados.length === 0){
+lista.innerHTML = 'Nenhuma pesquisa salva.';
+return;
+}
+
+dados.forEach(d=>{
+
+lista.innerHTML += `
+<div class="saved-item">
+<b>${d.pergunta}</b><br>
+<small>${d.data}</small>
+</div>
+`;
+
+});
+
+}
+
+carregarSalvos();
+
+</script>
+
+</body>
+</html>
